@@ -1,0 +1,10 @@
+{{- /*
+Inlines parts/*.md of the current page bundle, in file name order.
+Call it as {{% parts %}} (percent, not angle brackets):
+the parts then become part of the page's Markdown,
+so their headings appear in the table of contents and footnotes are numbered once for the whole post.
+.RenderShortcodes expands shortcodes such as figure inside the parts.
+*/ -}}
+{{- range sort (.Page.Resources.Match "parts/*.md") "Name" -}}
+{{ .RenderShortcodes }}
+{{ end -}}
