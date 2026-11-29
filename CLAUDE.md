@@ -79,6 +79,8 @@ When asked to scaffold or set up a new post, create structure only.
 
 ## Workflow
 
+- Each part file starts with a stage comment: `<!-- Stage: Outlining|Drafting|Revising|Proofreading -->`.
+  To review a post stage by stage, use the `review-post` skill (`.claude/skills/review-post/SKILL.md`).
 - New posts start as `draft: true`. Commit drafts with the message prefix `Draft: <title>`.
 - Posts are reviewed by friends before publishing; don't flip `draft` to `false` or push to `main` unless asked.
 - When editing an existing post, change only what was asked. Preserve the author's wording and line breaks; suggest larger rewrites instead of applying them.
