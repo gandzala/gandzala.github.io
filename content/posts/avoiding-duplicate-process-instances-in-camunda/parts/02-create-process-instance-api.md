@@ -16,29 +16,38 @@ API starts the process instance from its
 
 For each invocation of the API, a new process instance is created
 unless:
-* The [uniqueness enforcement](TODO link)
+* the [uniqueness enforcement](https://docs.camunda.io/docs/components/concepts/process-instance-creation/#uniqueness-control)
   is enabled,
 * you use `businessId` parameter as a deduplication key, and
 * the process instance is still active.
 
 If there is a duplicate process instance still active,
-the caller gets a nice 409 HTTP status code or GRPC_STATUS_ALREADY_EXISTS.
+the caller gets a handy `409` HTTP status code or `GRPC_STATUS_ALREADY_EXISTS`.
 
-But there is no lower limit on how short the deduplication window could get.
-As an example, imagine the initial process gets optimized like this:
+But the length of the deduplication window is, therefore, 
+fully dependent on the execution of the process instance 
+or when it is canceled.
+As an example, imagine the example process gets optimized like this:
 
-{{< figure src="ExampleVacationApprovalProcess_v2.png" alt="Example vacation approval process with auto-rejection when there are no vacation days left." width="845" align="center" >}}
+{{< figure src="ExampleVacationApprovalProcess_v2.png" alt="Example vacation approval process with auto-rejection." width="845" align="center" >}}
 
 It is a valid improvement of the initial process
 since there was no indication that we expect the process to run "a bit longer".
-But in this version, if the time difference between the two duplicate calls is less than
-it would take to run three job workers, you risk creating a duplicate process instance.
+But in this version, if the automatic rejection path 
+can finish before the duplicate call arrives,
+a duplicate process instance is created.
+
+Note that process instance is considered active even if
+it is waiting for something (like a user task, timer or message),
+it has an incident or has been banned.
+But a process instance that has been
+[canceled](https://docs.camunda.io/docs/apis-tools/orchestration-cluster-api-rest/specifications/cancel-process-instance/)
+is no longer active.
+Therefore, an admin operation can cut your deduplication window
+short as well.
 
 ---
 
-TODO: Mention that if uniqueness enforcement is off, you can get the same effect using Publish Message ID with correlationKey = businessId and TTL = 0. 
 TODO: how about REST+awaitCompletion or https://docs.camunda.io/docs/8.9/apis-tools/zeebe-api/gateway-service/#createprocessinstancewithresult-rpc
 
-TODO: Truly idempotent start - transactional inbox?
-TODO: Honorable mention: adding timers to make sure process instance stays alive long enough. Issue, you have to add the timers everywhewre, because there might be multiple process ends, annd you have to also cover BPMN errors thrown from the inside…
 
