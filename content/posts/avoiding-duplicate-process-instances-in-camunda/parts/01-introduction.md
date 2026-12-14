@@ -1,5 +1,8 @@
 <!-- Status: Outlining -->
-<!-- Purpose: Quick intro -->
+<!-- Purpose: Introduction to the problem, terminology and reader expectations. -->
+
+## Introduction
+TODO: Is there a better way to name this chapter?
 
 In real life deployments, users might press a button more than once,
 acknowledgement might get lost, a request might be retried.
@@ -17,22 +20,21 @@ I will do my best to explain the differences,
 what are the implications of using one over the other
 and help you to choose the right one for you.
 
-
---- 
-### TODO: Terminology
-I will refer to idempotency as it is usually described in computer science:
-[mathematicians](https://en.wikipedia.org/wiki/Idempotence):
-> Idempotent operation can be applied multiple times
+### Terminology
+In computer science,
+[idempotency](https://en.wikipedia.org/wiki/Idempotence)
+usually refers to operations that
+> can be applied multiple times
 > without changing the result beyond the initial application.
 
-If an operation is "idempotent" only for a limited time,
-I will refer to it a deduplication and deduplication window.
+In practice, this is often too strong (and expensive) requirement.
 
-Note that Camundna's documentation use idempotency to describe deduplication as well.
+We will consider two calls to be *duplicates* if they carry
+the same *idempotency* or *deduplication* key.
+The calls do not have to be exact copies.
 
-TODO: Note that different API require different permissions. I do not talk about that. Or will I?
+If an operation is *idempotent* only for a limited time,
+I will refer to such property as *deduplication* and the time window
+as the *deduplication* window.
 
-TODO: Consider defining idempotent, deduplication window, deduplication key
-
-
-TODO: There are other ways a process instance can be created. For example, call activity or timer. We ignore those.
+Note that Camunda's documentation use idempotency to describe deduplication as well.
