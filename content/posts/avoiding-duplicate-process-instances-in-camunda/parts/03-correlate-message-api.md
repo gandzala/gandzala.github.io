@@ -1,4 +1,4 @@
-<!-- Stage: Outlining -->
+<!-- Stage: Drafting -->
 <!-- Purpose: Discuss pros and cons of using Correlate message API.
     Show different options and their effect. 
 -->
@@ -41,8 +41,13 @@ With some exceptions (e.g.
 [message aggregation](https://docs.camunda.io/docs/components/concepts/message-aggregation/))
 I would also refrain from mixing message `name`s for message start events 
 with intermediate and boundary message events.
+If a message correlates with other subscriptions,
+the API will report success and return
+the key of the first process instance the message correlated with.
+Even if it did not start a new process instance.
+
 Otherwise, a message that was unable to start a new process instance
-might get unexpectedly correlated elsewhere.
+might still get correlated elsewhere.
 
 Some other less used parameters like
 `operationReference`, `startInstructions` and `runtimeInstructions`
@@ -54,11 +59,11 @@ to the process instance (and its children).
 
 ### Business ID
 Since Camunda 8.10, we can send `businessId` with the message over the Correlate message API.
-If the uniqueness enforcement is on, 
+If the uniqueness control is enabled, 
 an attempt to create another process instances with the same
 `businessId`, process definition and tenant will be rejected.
-Even if the process instance was created using a different API
-or migrated from a different process definition.
+Even if the process instance was created using a different API or
+[migrated from a different process definition](https://docs.camunda.io/docs/components/concepts/process-instance-creation/#process-instance-migration).
 
 The behavior mimics
 [Create process instance API](#create-process-instance-api)
@@ -78,7 +83,7 @@ if the process instance started by the previous message is still active.
 
 The behavior is similar to using `businessId`.
 But the deduplication
-works even if the uniqueness enforcement is off (the default).
+works even if the uniqueness control is disabled (the default).
 Similarly, it does not matter which API sent the message that started the process instance,
 it will check only for `correlationKey`, process definition and tenant.
 (Or at least it [should](https://github.com/camunda/camunda/issues/25509).)

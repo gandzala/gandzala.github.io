@@ -1,4 +1,4 @@
-<!-- Stage: Outlining -->
+<!-- Stage: Drafting -->
 <!-- Purpose: Discuss pros and cons of using Publish message API.
     Show different options and their effect. 
 -->
@@ -19,7 +19,7 @@ the Correlate message API,
 but it is fire-and-forget.
 All the caller gets is a confirmation the message had been received, 
 persisted, and will be acted upon by Zeebe engine.
-Consequently, the API offers two more parameters: `timeToLive` and `messageId`.
+On the other hand, the API offers two more parameters: `timeToLive` and `messageId`.
 All messages published using this API will be stored in Zeebe's message buffer
 for a period defined by `timeToLive` before they expire.
 
@@ -29,8 +29,7 @@ The API is therefore used by many connectors like for example:
 [Amazon SQS inbound connector](https://docs.camunda.io/docs/components/connectors/out-of-the-box-connectors/amazon-sqs-inbound/),
 [Amazon SNS inbound connector](https://docs.camunda.io/docs/components/connectors/out-of-the-box-connectors/amazon-sns-inbound/),
 [HTTP Webhook connector](https://docs.camunda.io/docs/components/connectors/protocol/http-webhook/)
-(in asynchronous response mode),
-…
+(in asynchronous response mode).
 
 ### Message ID
 If a message has a `messageId` set,
@@ -58,9 +57,13 @@ use `1h` as the default, see
 That affects the inbound connectors mentioned above, too.
 
 ### Zero time to live
-If we set `timeToLive = 0`, it does not make sense to also set the `messageId`.
+If we set `timeToLive = 0`, 
+it usually does not make sense to also set the `messageId`.
 If the previous occurrence of the message and the duplicate
 both use `timeToLive = 0`, the `messageId` has no effect.
+You would have to send the message with `timeToLive > 0`
+before sending it again with `timeToLive = 0`
+for the `messageId` to have an impact.
 
 The behavior of `businessId` and `correlationKey` is then similar as for
 the Correlate message API.
@@ -70,7 +73,7 @@ or `409`/`GRPC_STATUS_ALREADY_EXISTS`.
 
 ### Instance started by a buffered message
 If `timeToLive > 0`, we can use `messageId` to deduplicate messages
-within a predictable deduplication window set by `timeToLive`.
+within a deduplication window set by `timeToLive`.
 
 But there is an interesting edge case that might surprise some
 when the buffered message also contains 
@@ -114,6 +117,9 @@ Then any duplicate will immediately create a new process instance
 and start a new deduplication window.
 Not ideal but much easier to explain, document and debug.
 
+TODO: Is it possible to consume the duplicates with a non-interrupting event subprocess in the process?
+      See: ExampleVacationApprovalProcess_consumeDuplicateMessages
+
 ### Summary
 
 The Publish message API offers yet another optional mechanism for deduplication
@@ -122,18 +128,12 @@ on top of what the Correlate message API or Create process instance API offer.
 If you set `timeToLive = 0`,
 you get similar deduplication behavior as for the Correlate message API.
 
-If you want a predictable deduplication window,
+If you want a configurable deduplication window,
 publish messages with `timeToLive` set to desired length of the deduplication window 
 and `messageId` set to the deduplication key.
 
-But be careful when using `timeToLive > 0` and also setting
 But be aware that you might get an
 [instance started by a buffered message](#instance-started-by-a-buffered-message)
 if you use `timeToLive > 0` and also set
 * `correlationKey` or
-* `businessId` with uniqueness enforcement enabled.
-
----
-
-TODO: Mention not only prod but also test might cause issues. There is no way to delete buffered messages. Start a new tenant?
-TODO: Which partition is chosen if correlationKey is not set?
+* `businessId` with uniqueness control enabled.

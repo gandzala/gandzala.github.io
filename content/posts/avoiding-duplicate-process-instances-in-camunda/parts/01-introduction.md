@@ -1,8 +1,7 @@
-<!-- Status: Outlining -->
+<!-- Status: Drafting -->
 <!-- Purpose: Introduction to the problem, terminology and reader expectations. -->
 
 ## Introduction
-TODO: Is there a better way to name this chapter?
 
 In real life deployments, users might press a button more than once,
 acknowledgement might get lost, a request might be retried.
@@ -18,7 +17,7 @@ It offers multiple APIs capable of starting a process instance with
 varying degrees of protection against duplicate requests.
 I will do my best to explain the differences,
 what are the implications of using one over the other
-and help you to choose the right one for you.
+and help you choose the right one for your case.
 
 ### Terminology
 In computer science,

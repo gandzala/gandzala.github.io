@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_044wsur" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.53.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+  <bpmn:process id="Process_0gtvntc" isExecutable="true">
+    <bpmn:callActivity id="Activity_1agzxno" name="Business logic">
+      <bpmn:extensionElements>
+        <zeebe:calledElement propagateAllChildVariables="false" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_14gw0cs</bpmn:incoming>
+      <bpmn:outgoing>Flow_08rkh7g</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:endEvent id="Event_0kwcywf" name="Vacation request decided">
+      <bpmn:incoming>Flow_08rkh7g</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_08rkh7g" sourceRef="Activity_1agzxno" targetRef="Event_0kwcywf" />
+    <bpmn:startEvent id="Event_12xu8u5" name="Vacation requested">
+      <bpmn:outgoing>Flow_14gw0cs</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_147cnuw" />
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_14gw0cs" sourceRef="Event_12xu8u5" targetRef="Activity_1agzxno" />
+    <bpmn:subProcess id="Activity_1wo8xrz" triggeredByEvent="true">
+      <bpmn:startEvent id="Event_0qdgzzb" name="Vacation requested" isInterrupting="false">
+        <bpmn:outgoing>Flow_1o2m4cq</bpmn:outgoing>
+        <bpmn:messageEventDefinition id="MessageEventDefinition_17vqmor" />
+      </bpmn:startEvent>
+      <bpmn:endEvent id="Event_013jn5u" name="Duplicate message consumed">
+        <bpmn:incoming>Flow_1o2m4cq</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_1o2m4cq" sourceRef="Event_0qdgzzb" targetRef="Event_013jn5u" />
+    </bpmn:subProcess>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_0gtvntc">
+      <bpmndi:BPMNShape id="Activity_0lnmx6w_di" bpmnElement="Activity_1agzxno">
+        <dc:Bounds x="250" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0kwcywf_di" bpmnElement="Event_0kwcywf">
+        <dc:Bounds x="422" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="399" y="145" width="82" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_195319t_di" bpmnElement="Event_12xu8u5">
+        <dc:Bounds x="162" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="156" y="145" width="49" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1wo8xrz_di" bpmnElement="Activity_1wo8xrz" isExpanded="true">
+        <dc:Bounds x="195" y="228" width="205" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_053gu7u_di" bpmnElement="Event_0qdgzzb">
+        <dc:Bounds x="232" y="260" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="226" y="303" width="49" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_013jn5u_di" bpmnElement="Event_013jn5u">
+        <dc:Bounds x="322" y="260" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="307" y="303" width="65" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1o2m4cq_di" bpmnElement="Flow_1o2m4cq">
+        <di:waypoint x="268" y="278" />
+        <di:waypoint x="322" y="278" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_14gw0cs_di" bpmnElement="Flow_14gw0cs">
+        <di:waypoint x="198" y="120" />
+        <di:waypoint x="250" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_08rkh7g_di" bpmnElement="Flow_08rkh7g">
+        <di:waypoint x="350" y="120" />
+        <di:waypoint x="422" y="120" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

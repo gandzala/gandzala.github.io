@@ -1,4 +1,4 @@
-<!-- Stage: Outlining -->
+<!-- Stage: Drafting -->
 <!-- Purpose: Discuss pros and cons of using Create Process Instance API.
     Show different options and their effect. 
 -->
@@ -16,7 +16,7 @@ API starts the process instance from its
 
 For each invocation of the API, a new process instance is created
 unless:
-* the [uniqueness enforcement](https://docs.camunda.io/docs/components/concepts/process-instance-creation/#uniqueness-control)
+* the [uniqueness control](https://docs.camunda.io/docs/components/concepts/process-instance-creation/#uniqueness-control)
   is enabled and
 * a [root process instance](https://docs.camunda.io/docs/components/concepts/process-instance-creation/#uniqueness-control)
   with the same `businessId`, process definition, and tenant is still active.
@@ -30,7 +30,7 @@ the caller gets a handy `409` HTTP status code or `GRPC_STATUS_ALREADY_EXISTS`.
 ### Business ID as deduplication key
 
 If you want to use `businessId` for deduplication,
-you have to enable uniqueness enforcement.
+you have to enable uniqueness control.
 But that has other implications:
 * The configuration is shared by the entire cluster (SaaS) or a physical tenant (Self-Managed).
 * It is applied retroactively.
@@ -99,7 +99,7 @@ And it can be forever.
 ### Summary
 
 The most feature rich API for starting a new process instance.
-Unfortunately, deduplication is not one of them.
+Unfortunately, deduplication may or may not be one of them.
 You either have to use
 [business ID as a deduplication key](#business-id-as-deduplication-key)
 (with its many limitations and side effects)
