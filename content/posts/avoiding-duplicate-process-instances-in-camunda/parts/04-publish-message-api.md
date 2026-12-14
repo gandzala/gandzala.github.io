@@ -123,14 +123,15 @@ If you set `timeToLive = 0`,
 you get similar deduplication behavior as for the Correlate message API.
 
 If you want a predictable deduplication window,
-publish messages such that the deduplication window size is set to `timeToLive`
-and a deduplication key is set to `messageId`.
+publish messages with `timeToLive` set to desired length of the deduplication window 
+and `messageId` set to the deduplication key.
 
 But be careful when using `timeToLive > 0` and also setting
+But be aware that you might get an
+[instance started by a buffered message](#instance-started-by-a-buffered-message)
+if you use `timeToLive > 0` and also set
 * `correlationKey` or
-* `businessId` with uniqueness enforcement on.
-
-Since you might get an [instance started by a buffered message](#instance-started-by-a-buffered-message).
+* `businessId` with uniqueness enforcement enabled.
 
 ---
 
